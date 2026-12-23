@@ -247,6 +247,42 @@
     .w87link{border:0;background:transparent;color:inherit;font:inherit;font-weight:700;cursor:pointer;padding:0;text-decoration:underline dotted}.w87sel td{background:rgba(0,168,204,.08)}
     .w87prev{margin-top:10px}.w87prev pre{white-space:pre-wrap;font-family:inherit;font-size:13px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:6px 0 0;max-height:180px;overflow:auto}
     .pill.amber{background:rgba(245,166,35,.18);color:#b7791f}
+    @media(max-width:760px){
+      .topbar{height:58px;gap:8px}.top-brand{font-size:16px;white-space:nowrap}
+      .theme-toggle{padding:8px 10px;min-width:0}.theme-toggle .theme-text{display:none}
+      .profile-btn{max-width:44vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:8px 10px}
+      .page-title h1{font-size:23px}
+      .gateway-control{flex-direction:column;align-items:stretch;gap:12px}
+      .gateway-control .control-actions{margin-left:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+      .control-actions .btn{width:100%;min-height:46px;white-space:normal;line-height:1.2}
+      .toolbar-row{gap:8px}.toolbar-row>.btn{flex:1 1 calc(50% - 8px)}
+      .batchbar{display:flex;flex-wrap:wrap;gap:8px}.batchbar>.btn{flex:1 1 calc(33.33% - 8px);min-height:44px}
+      .batchbar>.btn.soft{flex-basis:calc(50% - 8px)}
+      .table-wrap{max-height:none;overflow:visible}
+      .device-table thead{display:none}
+      .device-table,.device-table tbody{display:block;width:100%;min-width:0!important}
+      .device-table tr{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px;position:relative;padding:16px 14px 14px;border-bottom:1px solid var(--line)}
+      .device-table td{display:block;padding:0!important;border:0!important;min-width:0}
+      .device-table td:nth-child(1){position:absolute;top:14px;right:14px}
+      .device-table td:nth-child(1) input{width:22px;height:22px}
+      .device-table td:nth-child(2),.device-table td:nth-child(3),.device-table td:nth-child(8),.device-table td:nth-child(9),.device-table td.empty{grid-column:1/-1}
+      .device-table td.empty{position:static;padding:20px 0!important;text-align:center}
+      .device-table td:nth-child(2){padding-right:40px!important}
+      .device-table td:nth-child(2) .code{display:inline;font-size:18px;margin-right:8px}
+      .device-table td:nth-child(2) .subtext{display:inline;margin-right:8px}
+      .device-table td:nth-child(3) b{font-size:15px}
+      .device-table td:nth-child(n+4):nth-child(-n+8)::before{display:block;font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
+      .device-table td:nth-child(4)::before{content:'Pembayaran'}
+      .device-table td:nth-child(5)::before{content:'Tagihan'}
+      .device-table td:nth-child(6)::before{content:'Relay'}
+      .device-table td:nth-child(7)::before{content:'Komunikasi'}
+      .device-table td:nth-child(8)::before{content:'Perintah terakhir'}
+      .device-table td:nth-child(8){padding-top:10px!important;border-top:1px dashed var(--line)!important}
+      .action{min-width:0!important;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+      .action .mini{width:100%;min-height:42px;margin:0}
+      .feed{height:auto!important;max-height:60vh;min-height:84px}
+      .lower .panel{min-height:0}
+    }
 </style>
 
 </head>
@@ -386,7 +422,7 @@
 
     </section>
 
-    <footer class="release-note" id="releaseNote">S41 Control Center v0.9.0 · Gateway: menunggu heartbeat</footer>
+    <footer class="release-note" id="releaseNote">S41 Control Center v0.9.1 · Gateway: menunggu heartbeat</footer>
   </main>
 
 </div>
@@ -527,7 +563,7 @@ function applyLocalOverlay(){if(!DATA)return;const now=Date.now(),serverIds=new 
   (DATA.devices||[]).forEach(d=>{if(l.codes.includes(d.code)&&!d.active_request_id){d.active_request_id=l.request_id;d.last_command=l.command;d.last_command_result='QUEUED';d.last_activity=l.created_at;d.result_note='Masuk antrean. Menunggu Android mengambil perintah.'}})})}
 async function doRefresh_(showBusy){if(!TOKEN)return;const epoch=AUTH_EPOCH,token=TOKEN,seq=++REFRESH_SEQ;if(showBusy)$('updatedAt').textContent='Memuat…';try{const result=await call('dashboardGetDataV7',token);if(epoch!==AUTH_EPOCH||token!==TOKEN||seq!==REFRESH_SEQ)return;DATA=result;API_FRESH=true;API_LAST_OK=Date.now();$('apiHealth').textContent='Dashboard → API terhubung';applyLocalOverlay();renderAll();schedulePoll()}catch(e){if(epoch!==AUTH_EPOCH||token!==TOKEN||seq!==REFRESH_SEQ)return;if(e.message.includes('SESSION')){showLogin('Sesi berakhir. Silakan masuk kembali.');return}API_FRESH=false;$('apiHealth').textContent='Dashboard → API terputus / data belum terverifikasi';renderGatewayControls();renderDevices();$('updatedAt').textContent='Data belum diperbarui. '+friendly(e.message)}}
 
-function renderAll(){renderStats();renderGatewayControls();renderDevices();renderFeeds();const g=DATA?.gateway||{};$('releaseNote').textContent='S41 Control Center v0.9.0 · Gateway: '+(g.app_version?('v'+String(g.app_version).replace(/^v/i,'')):'belum terdeteksi')+(g.protocol_ready?' · s41/0.8.0': ' · Legacy/belum tervalidasi');$('updatedAt').textContent='Diperbarui '+(DATA.server_time||'')+(DATA.server_ms!=null?' · server '+(DATA.server_ms/1000).toFixed(1).replace('.',',')+' dtk':'')}
+function renderAll(){renderStats();renderGatewayControls();renderDevices();renderFeeds();const g=DATA?.gateway||{};$('releaseNote').textContent='S41 Control Center v0.9.1 · Gateway: '+(g.app_version?('v'+String(g.app_version).replace(/^v/i,'')):'belum terdeteksi')+(g.protocol_ready?' · s41/0.8.0': ' · Legacy/belum tervalidasi');$('updatedAt').textContent='Diperbarui '+(DATA.server_time||'')+(DATA.server_ms!=null?' · server '+(DATA.server_ms/1000).toFixed(1).replace('.',',')+' dtk':'')}
 
 function ageText(sec){if(sec==null||!isFinite(sec))return 'belum pernah terhubung';sec=Math.max(0,Math.floor(sec));if(sec<60)return sec+' detik lalu';const m=Math.floor(sec/60);if(m<60)return m+' menit lalu';const h=Math.floor(m/60),rm=m%60;if(h<24)return h+' jam'+(rm?' '+rm+' menit':'')+' lalu';const d=Math.floor(h/24),rh=h%24;return d+' hari'+(rh?' '+rh+' jam':'')+' lalu'}
 function gatewayHealthTitle(g){if(g.health==='ONLINE')return 'Terhubung';if(g.health==='HEARTBEAT_DELAYED')return 'Heartbeat terlambat';if(g.health==='OFFLINE')return 'Tidak terhubung';return 'Belum diketahui'}
