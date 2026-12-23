@@ -283,6 +283,37 @@
       .feed{height:auto!important;max-height:60vh;min-height:84px}
       .lower .panel{min-height:0}
     }
+    @media(max-width:760px){
+      .container{padding:12px}.page-title h1{font-size:20px}.page-title{gap:4px;margin-bottom:10px}
+      .health-grid{gap:8px}.health-grid>*{padding:12px 14px!important}.health-grid .stat .value{font-size:17px!important}.health-grid .meta{font-size:12px}
+      .gateway-control{padding:12px!important}.gateway-control .control-actions .btn{min-height:40px;font-size:13px}
+      .stats{gap:8px}.stat{padding:11px 12px!important}.stat .value{font-size:22px!important;margin-top:2px}.stat .label{font-size:10.5px}.stat-rp{font-size:12px}
+      .toolbar-row select,.toolbar-row input{min-height:40px;font-size:14px}
+      .toolbar-row>.btn,.batchbar>.btn{min-height:40px!important;font-size:13px}
+      .device-table tr{grid-template-columns:repeat(6,1fr);gap:6px 8px;padding:11px 12px 12px;cursor:pointer}
+      .device-table td:nth-child(1){top:10px;right:12px}.device-table td:nth-child(1) input{width:20px;height:20px}
+      .device-table td:nth-child(2){grid-column:1/2;padding-right:0!important;align-self:center}
+      .device-table td:nth-child(2) .code{font-size:15px;margin:0}
+      .device-table td:nth-child(3){grid-column:2/-1;padding-right:34px!important;align-self:center}
+      .device-table td:nth-child(3) b{font-size:14px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+      .device-table td:nth-child(4){grid-column:1/4}.device-table td:nth-child(5){grid-column:4/-1;text-align:right}
+      .device-table td:nth-child(6){grid-column:1/4}.device-table td:nth-child(7){grid-column:4/-1;text-align:right}
+      .device-table td:nth-child(8),.device-table td:nth-child(9){grid-column:1/-1}
+      .device-table td:nth-child(n+4):nth-child(-n+7)::before{display:none}
+      .device-table td:nth-child(n+4):nth-child(-n+7) .subtext,.device-table td:nth-child(2) .subtext,.device-table td:nth-child(3) .subtext,.device-table td:nth-child(8){display:none}
+      .device-table .pill{font-size:11px!important;padding:3px 8px!important}
+      .device-table td:nth-child(5){font-size:14px}
+      .device-table tr.m-open td:nth-child(n+4):nth-child(-n+7)::before{display:block;margin-bottom:3px}
+      .device-table tr.m-open td:nth-child(n+4):nth-child(-n+7) .subtext,.device-table tr.m-open td:nth-child(3) .subtext{display:block}
+      .device-table tr.m-open td:nth-child(2){grid-column:1/-1;padding-right:34px!important}
+      .device-table tr.m-open td:nth-child(2) .subtext{display:inline;font-size:11.5px;margin-left:8px}
+      .device-table tr.m-open td:nth-child(3){grid-column:1/-1;padding-right:0!important}
+      .device-table tr.m-open td:nth-child(8){display:block}
+      .device-table td:nth-child(3)::after{content:'Detail ▾';display:block;font-size:11px;color:var(--muted);margin-top:1px}
+      .device-table tr.m-open td:nth-child(3)::after{content:'Tutup detail ▴'}
+      .action{gap:6px!important}.action .mini{min-height:34px!important;font-size:12px!important;padding:4px 6px!important}
+      .feed{max-height:48vh}
+    }
 </style>
 
 </head>
@@ -422,7 +453,7 @@
 
     </section>
 
-    <footer class="release-note" id="releaseNote">S41 Control Center v0.9.1 · Gateway: menunggu heartbeat</footer>
+    <footer class="release-note" id="releaseNote">S41 Control Center v0.9.2 · Gateway: menunggu heartbeat</footer>
   </main>
 
 </div>
@@ -563,7 +594,7 @@ function applyLocalOverlay(){if(!DATA)return;const now=Date.now(),serverIds=new 
   (DATA.devices||[]).forEach(d=>{if(l.codes.includes(d.code)&&!d.active_request_id){d.active_request_id=l.request_id;d.last_command=l.command;d.last_command_result='QUEUED';d.last_activity=l.created_at;d.result_note='Masuk antrean. Menunggu Android mengambil perintah.'}})})}
 async function doRefresh_(showBusy){if(!TOKEN)return;const epoch=AUTH_EPOCH,token=TOKEN,seq=++REFRESH_SEQ;if(showBusy)$('updatedAt').textContent='Memuat…';try{const result=await call('dashboardGetDataV7',token);if(epoch!==AUTH_EPOCH||token!==TOKEN||seq!==REFRESH_SEQ)return;DATA=result;API_FRESH=true;API_LAST_OK=Date.now();$('apiHealth').textContent='Dashboard → API terhubung';applyLocalOverlay();renderAll();schedulePoll()}catch(e){if(epoch!==AUTH_EPOCH||token!==TOKEN||seq!==REFRESH_SEQ)return;if(e.message.includes('SESSION')){showLogin('Sesi berakhir. Silakan masuk kembali.');return}API_FRESH=false;$('apiHealth').textContent='Dashboard → API terputus / data belum terverifikasi';renderGatewayControls();renderDevices();$('updatedAt').textContent='Data belum diperbarui. '+friendly(e.message)}}
 
-function renderAll(){renderStats();renderGatewayControls();renderDevices();renderFeeds();const g=DATA?.gateway||{};$('releaseNote').textContent='S41 Control Center v0.9.1 · Gateway: '+(g.app_version?('v'+String(g.app_version).replace(/^v/i,'')):'belum terdeteksi')+(g.protocol_ready?' · s41/0.8.0': ' · Legacy/belum tervalidasi');$('updatedAt').textContent='Diperbarui '+(DATA.server_time||'')+(DATA.server_ms!=null?' · server '+(DATA.server_ms/1000).toFixed(1).replace('.',',')+' dtk':'')}
+function renderAll(){renderStats();renderGatewayControls();renderDevices();renderFeeds();const g=DATA?.gateway||{};$('releaseNote').textContent='S41 Control Center v0.9.2 · Gateway: '+(g.app_version?('v'+String(g.app_version).replace(/^v/i,'')):'belum terdeteksi')+(g.protocol_ready?' · s41/0.8.0': ' · Legacy/belum tervalidasi');$('updatedAt').textContent='Diperbarui '+(DATA.server_time||'')+(DATA.server_ms!=null?' · server '+(DATA.server_ms/1000).toFixed(1).replace('.',',')+' dtk':'')}
 
 function ageText(sec){if(sec==null||!isFinite(sec))return 'belum pernah terhubung';sec=Math.max(0,Math.floor(sec));if(sec<60)return sec+' detik lalu';const m=Math.floor(sec/60);if(m<60)return m+' menit lalu';const h=Math.floor(m/60),rm=m%60;if(h<24)return h+' jam'+(rm?' '+rm+' menit':'')+' lalu';const d=Math.floor(h/24),rh=h%24;return d+' hari'+(rh?' '+rh+' jam':'')+' lalu'}
 function gatewayHealthTitle(g){if(g.health==='ONLINE')return 'Terhubung';if(g.health==='HEARTBEAT_DELAYED')return 'Heartbeat terlambat';if(g.health==='OFFLINE')return 'Tidak terhubung';return 'Belum diketahui'}
@@ -609,7 +640,7 @@ function visibleDevices(){const q=$('search').value.toLowerCase().trim(),ins=$('
 
 function renderDevices(){const rows=visibleDevices(),body=$('deviceBody');body.innerHTML='';rows.forEach(d=>{const tr=document.createElement('tr'),enabled=canCommand()&&d.actionable&&!d.active_request_id;
  const payCls=d.payment_status==='LUNAS'?'green':d.payment_status==='BELUM LUNAS'?'red':'gray',result=d.last_command_result||'NOT_TESTED';
- tr.innerHTML=`<td><input type="checkbox" aria-label="Pilih ${esc(d.code)}" ${selected.has(d.code)?'checked':''} ${d.actionable&&!d.active_request_id?'':'disabled'} onchange="toggleSel('${esc(d.code)}',this.checked)"></td><td><div class="code">${esc(d.code)}</div><div class="subtext">${esc(d.installation_status)}</div><div class="subtext">SIM ${esc(d.sim_masked||'—')}</div></td><td><b>${esc(d.name||'—')}</b><div class="subtext"><span class="idpel-text">${esc(d.idpel||'—')}</span>${/^\d{10,13}$/.test(String(d.idpel||''))?`<button class="copy-idpel" title="Salin IDPEL" aria-label="Salin IDPEL ${esc(d.idpel)}" onclick="copyIdpel('${esc(d.idpel)}')">⧉</button>`:''} ${d.power?'· '+esc(d.power)+' VA':''}</div></td><td><span class="pill ${payCls}">${esc(d.payment_status)}</span><div class="subtext">${esc(d.payment_blth||'')}</div>${d.payment_data_issue?'<div class="subtext">Data perlu diperiksa</div>':''}</td><td class="money">${money(d.payment_amount)}<div class="subtext">${d.paid_date?'Dibayar '+esc(d.paid_date):''}</div></td><td><span class="pill ${d.relay==='ON'?'green':d.relay==='OFF'?'red':'gray'}">${esc(d.relay||'Belum diketahui')}</span><div class="subtext">${esc(d.last_confirmed_at||'Belum ada konfirmasi')}</div></td><td><span class="pill ${tone(d.communication)}">${esc(label(d.communication))}</span><div class="subtext">${d.signal?((Number(d.signal)<=-990||Number(d.signal)>=0||!isFinite(Number(d.signal)))?'sinyal tidak terbaca':esc(d.signal)+' dBm')+' · catatan terakhir':''}</div></td><td><b>${esc(commandLabel(d.last_command))}</b><div><span class="pill ${tone(result)}">${esc(label(result))}</span></div><div class="subtext">${esc(d.last_activity||'—')}</div><div class="result-note">${esc(d.result_note||'')}</div></td><td><div class="action"><button class="mini status" ${canCommand(false,'PLNSTATUS')&&d.actionable&&!d.active_request_id?'':'disabled'} onclick="singleCommand('${esc(d.code)}','PLNSTATUS')">Cek status</button><button class="mini off" ${enabled?'':'disabled'} onclick="singleCommand('${esc(d.code)}','PLNOFF')">Putus</button><button class="mini on" ${enabled?'':'disabled'} onclick="singleCommand('${esc(d.code)}','PLNON')">Normal</button><button class="mini wa" ${d.idpel?'':'disabled'} onclick="openWa('${esc(d.code)}')" title="WhatsApp pelanggan">WA</button><button class="mini photo" ${d.idpel?'':'disabled'} onclick="openPhotos('${esc(d.code)}')" title="Lihat foto pemasangan">Foto</button>${DATA?.user?.role==='ADMIN'?`<button class="mini edit" onclick="openDeviceEdit('${esc(d.code)}')" title="Ubah data pelanggan">Ubah</button>`:''}</div>${d.active_request_id==='RECONCILE'&&DATA?.user?.role==='ADMIN'?`<button class="mini reconcile" onclick="reconcileS02('${esc(d.code)}')">Rekonsiliasi</button>`:''}${d.active_request_id?'<div class="subtext">'+(d.active_request_id==='RECONCILE'?'Perlu rekonsiliasi sebelum perintah baru':'Perintah masih aktif')+'</div>':''}</td>`;body.appendChild(tr)});
+ tr.innerHTML=`<td><input type="checkbox" aria-label="Pilih ${esc(d.code)}" ${selected.has(d.code)?'checked':''} ${d.actionable&&!d.active_request_id?'':'disabled'} onchange="toggleSel('${esc(d.code)}',this.checked)"></td><td><div class="code">${esc(d.code)}</div><div class="subtext">${esc(d.installation_status)}</div><div class="subtext">SIM ${esc(d.sim_masked||'—')}</div></td><td><b>${esc(d.name||'—')}</b><div class="subtext"><span class="idpel-text">${esc(d.idpel||'—')}</span>${/^\d{10,13}$/.test(String(d.idpel||''))?`<button class="copy-idpel" title="Salin IDPEL" aria-label="Salin IDPEL ${esc(d.idpel)}" onclick="copyIdpel('${esc(d.idpel)}')">⧉</button>`:''} ${d.power?'· '+esc(d.power)+' VA':''}</div></td><td><span class="pill ${payCls}">${esc(d.payment_status)}</span><div class="subtext">${esc(d.payment_blth||'')}</div>${d.payment_data_issue?'<div class="subtext">Data perlu diperiksa</div>':''}</td><td class="money">${money(d.payment_amount)}<div class="subtext">${d.paid_date?'Dibayar '+esc(d.paid_date):''}</div></td><td><span class="pill ${d.relay==='ON'?'green':d.relay==='OFF'?'red':'gray'}">${esc(d.relay||'Belum diketahui')}</span><div class="subtext">${esc(d.last_confirmed_at||'Belum ada konfirmasi')}</div></td><td><span class="pill ${tone(d.communication)}">${esc(label(d.communication))}</span><div class="subtext">${d.signal?((Number(d.signal)<=-990||Number(d.signal)>=0||!isFinite(Number(d.signal)))?'sinyal tidak terbaca':esc(d.signal)+' dBm')+' · catatan terakhir':''}</div></td><td><b>${esc(commandLabel(d.last_command))}</b><div><span class="pill ${tone(result)}">${esc(label(result))}</span></div><div class="subtext">${esc(d.last_activity||'—')}</div><div class="result-note">${esc(d.result_note||'')}</div></td><td><div class="action"><button class="mini status" ${canCommand(false,'PLNSTATUS')&&d.actionable&&!d.active_request_id?'':'disabled'} onclick="singleCommand('${esc(d.code)}','PLNSTATUS')">Cek status</button><button class="mini off" ${enabled?'':'disabled'} onclick="singleCommand('${esc(d.code)}','PLNOFF')">Putus</button><button class="mini on" ${enabled?'':'disabled'} onclick="singleCommand('${esc(d.code)}','PLNON')">Normal</button><button class="mini wa" ${d.idpel?'':'disabled'} onclick="openWa('${esc(d.code)}')" title="WhatsApp pelanggan">WA</button><button class="mini photo" ${d.idpel?'':'disabled'} onclick="openPhotos('${esc(d.code)}')" title="Lihat foto pemasangan">Foto</button>${DATA?.user?.role==='ADMIN'?`<button class="mini edit" onclick="openDeviceEdit('${esc(d.code)}')" title="Ubah data pelanggan">Ubah</button>`:''}</div>${d.active_request_id==='RECONCILE'&&DATA?.user?.role==='ADMIN'?`<button class="mini reconcile" onclick="reconcileS02('${esc(d.code)}')">Rekonsiliasi</button>`:''}${d.active_request_id?'<div class="subtext">'+(d.active_request_id==='RECONCILE'?'Perlu rekonsiliasi sebelum perintah baru':'Perintah masih aktif')+'</div>':''}</td>`;tr.dataset.code=d.code;if(OPEN_CARDS.has(d.code))tr.classList.add('m-open');body.appendChild(tr)});
  if(!rows.length)body.innerHTML='<tr><td colspan="9" class="empty">Tidak ada perangkat yang sesuai filter.</td></tr>';
  $('deviceCount').textContent=rows.length+' perangkat';updateSelected();}
 
@@ -974,6 +1005,10 @@ const WZ810={INVALID_NUMBER:'Nomor tujuan tidak terdaftar di WhatsApp (menurut P
 function wzText(r){if(!r)return '';if(!r.ok&&r.reason&&WZ810[r.reason])return WZ810[r.reason]+(r.message?' (Pingmoji: '+r.message+')':'');return WZ83[r.status]||WZ85[r.status]||ERR83[r.status]||r.message||String(r.status||'Jawaban Pingmoji tidak dikenal.')}
 
 if(!window.google?.script?.run&&'serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+const OPEN_CARDS=new Set();
+(function(){const b=$('deviceBody');if(!b)return;b.addEventListener('click',e=>{if(!matchMedia('(max-width:760px)').matches)return;if(e.target.closest('button,input,a,select,label'))return;const tr=e.target.closest('tr[data-code]');if(!tr)return;const c=tr.dataset.code;if(tr.classList.toggle('m-open'))OPEN_CARDS.add(c);else OPEN_CARDS.delete(c)})})();
+(function(){if(!matchMedia('(max-width:760px)').matches)return;[['payFilter','Pembayaran'],['commFilter','Komunikasi'],['relayFilter','Relay']].forEach(([id,t])=>{const o=$(id)?.querySelector('option[value=""]');if(o)o.textContent=t})})();
+
 paintThemeButtons();
 init();
 
