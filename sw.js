@@ -2,7 +2,7 @@
 // Data selalu diambil langsung dari server (Apps Script), tidak pernah disimpan di cache.
 // Naikkan nomor versi setiap kali index.html diperbarui.
 // Hanya cache milik S41 yang dihapus, karena alamat skullranger.github.io dipakai bersama GERCEP & Lightgo.
-const AWAL = 's41-', CACHE = AWAL + 'v3';
+const AWAL = 's41-', CACHE = AWAL + 'v4';
 const FILES = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); self.skipWaiting(); });
 self.addEventListener('activate', e => {
