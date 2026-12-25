@@ -8,6 +8,7 @@
 
   <meta charset="utf-8">
   <script>(function(){var t="";try{t=localStorage.getItem("s41_theme")||""}catch(_){}if(t!=="light"&&t!=="dark")t=(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light";document.documentElement.setAttribute("data-theme",t)})();</script>
+<script>(function(){try{var l=document.createElement("link");l.rel="stylesheet";l.href="https:"+"/"+"/fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Fira+Sans:wght@400;500;600;700&display=swap";document.head.appendChild(l)}catch(_){}})();</script>
   <title>S41 Control Center — PLN UP3 Ciputat</title>
 
   <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -330,6 +331,147 @@
       .result-note{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:240px;line-height:1.4;margin-top:3px}
       .device-table td:nth-child(8)>b{display:inline}.device-table td:nth-child(8)>b+div{display:inline-block;margin-left:6px;vertical-align:middle}
     }
+    /* v1.0 design system (UI UX Pro Max: App Shell, Swiss minimal, padat). Token warna + komponen; semua ID dan fungsi tetap. */
+    html[data-theme]{--font:"Fira Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--mono:"Fira Code",ui-monospace,"Cascadia Mono",Consolas,monospace;--r:12px;--r-sm:8px}
+    html[data-theme="light"]{--bg:#f1f5f9;--card:#ffffff;--card2:#f8fafc;--text:#0f172a;--muted:#475569;--line:#e2e8f0;--line2:#cbd5e1;--accent:#0369a1;--accent-fg:#ffffff;--accent-soft:#e0f2fe;--accent-text:#075985;--green:#15803d;--greenbg:#dcfce7;--red:#b91c1c;--redbg:#fee2e2;--amber:#b45309;--amberbg:#fef3c7;--gray:#475569;--graybg:#f1f5f9;--input:#ffffff;--hover:#f1f5f9;--ring:#0284c7;--navy:#0f172a;--cyan:#0369a1}
+    html[data-theme="dark"]{--bg:#0b1120;--card:#111a2e;--card2:#0e1628;--text:#f1f5f9;--muted:#94a3b8;--line:#1e293b;--line2:#334155;--accent:#38bdf8;--accent-fg:#062638;--accent-soft:rgba(56,189,248,.13);--accent-text:#7dd3fc;--green:#4ade80;--greenbg:rgba(34,197,94,.15);--red:#f87171;--redbg:rgba(239,68,68,.16);--amber:#fbbf24;--amberbg:rgba(245,158,11,.16);--gray:#94a3b8;--graybg:rgba(148,163,184,.12);--input:#0b1324;--hover:#16213a;--ring:#38bdf8;--navy:#f1f5f9;--cyan:#38bdf8}
+    html[data-theme],html[data-theme] body{font-family:var(--font);background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased}
+    html[data-theme] button,html[data-theme] input,html[data-theme] select,html[data-theme] textarea{font-family:var(--font)}
+    html[data-theme] :focus-visible{outline:2px solid var(--ring);outline-offset:2px}
+
+    html[data-theme] .topbar{height:60px;padding:0 24px;background:var(--card);border-bottom:1px solid var(--line);box-shadow:none;gap:10px}
+    html[data-theme] .top-brand{color:var(--text);font-size:18px;font-weight:700;letter-spacing:-.2px}html[data-theme] .top-brand span{color:var(--accent)}
+    html[data-theme] .top-sub{color:var(--muted)!important;font-size:12px}
+    html[data-theme] .gateway-chip,html[data-theme] .theme-toggle,html[data-theme] .profile-btn{height:36px;margin-right:0;padding:0 12px;background:transparent;border:1px solid var(--line2);border-radius:var(--r-sm);color:var(--text);font-size:13px;font-weight:600;box-shadow:none}
+    html[data-theme] .theme-toggle:hover,html[data-theme] .profile-btn:hover{background:var(--hover)}
+    html[data-theme] .gateway-chip .chip-mode{border-color:var(--line2)}
+    html[data-theme] .profile-menu{background:var(--card);border:1px solid var(--line2);border-radius:var(--r);top:44px;box-shadow:0 12px 32px rgba(2,6,23,.25)}
+    html[data-theme] .profile-menu button{color:var(--text);font-size:14px}html[data-theme] .profile-menu button:hover{background:var(--hover)}
+
+    html[data-theme] .page-title{align-items:center;gap:12px;margin-bottom:14px}
+    html[data-theme] .page-title h1{font-size:22px;font-weight:700;letter-spacing:-.3px;color:var(--text)}
+    html[data-theme] #apiHealth{max-width:none;margin:0;padding:3px 10px;border-radius:999px;background:var(--graybg);font-size:12px}
+    html[data-theme] .updated{font-family:var(--mono);font-size:12px}
+
+    html[data-theme] .stat .label,html[data-theme] .gateway-control .mode-title{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+    html[data-theme] .health-grid{gap:0;margin-bottom:12px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+    html[data-theme] .health-grid>.stat{background:transparent;border:0;border-left:1px solid var(--line);border-radius:0;box-shadow:none;padding:12px 16px}
+    html[data-theme] .health-grid>.stat:first-child{border-left:0}
+    html[data-theme] .health-grid .stat .value{font-size:17px;font-weight:650;margin-top:4px;color:var(--text)}
+    html[data-theme] .health-grid .meta{font-size:12px;margin-top:2px}
+    html[data-theme] .stats{gap:12px;margin-bottom:10px}
+    html[data-theme] .stats .stat{position:relative;overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:none;padding:12px 16px 12px 18px}
+    html[data-theme] .stats .stat::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--line2)}
+    html[data-theme] .stats .stat:nth-child(1)::before{background:var(--accent)}html[data-theme] .stats .stat:nth-child(2)::before,html[data-theme] .stats .stat:nth-child(5)::before{background:var(--red)}
+    html[data-theme] .stats .stat:nth-child(3)::before,html[data-theme] .stats .stat:nth-child(4)::before{background:var(--green)}html[data-theme] .stats .stat:nth-child(6)::before{background:var(--amber)}
+    html[data-theme] .stats .stat .value{font-family:var(--mono);font-size:26px;font-weight:600;margin-top:2px;color:var(--text);font-variant-numeric:tabular-nums}
+    html[data-theme] .stat-rp{font-family:var(--mono);font-size:13px;font-weight:500}
+    html[data-theme] .stat-click:hover,html[data-theme] .stat-click:focus-visible{transform:none;border-color:var(--accent);background:var(--hover)}
+    html[data-theme] .sms-strip{padding:2px 2px 12px;font-size:13px;color:var(--muted)}html[data-theme] .sms-strip strong{color:var(--text);font-weight:600}
+    html[data-theme] .sms-strip summary{color:var(--accent-text);font-weight:600}
+    html[data-theme] .ops-warning{background:var(--amberbg);border:1px solid var(--amber);color:var(--text);border-radius:var(--r);font-size:13.5px;padding:10px 14px}
+
+    html[data-theme] .gateway-control{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:none;margin:0 0 12px}
+    html[data-theme] .gateway-control .mode-value{color:var(--text)}
+
+    html[data-theme] .toolbar{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:none;padding:12px;margin-bottom:12px}
+    html[data-theme] .toolbar-row{gap:8px}
+    html[data-theme] .search input,html[data-theme] .toolbar select{min-height:38px;padding:0 12px;background:var(--input);border:1px solid var(--line2);border-radius:var(--r-sm);color:var(--text);font-size:14px;outline:0}
+    html[data-theme] .toolbar select{cursor:pointer;padding-right:8px}
+    html[data-theme] .search input:focus,html[data-theme] .toolbar select:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+    html[data-theme] .search input::placeholder{color:var(--muted)}
+    html[data-theme] .batchbar{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);gap:8px}
+    html[data-theme] .batch-sep{width:1px;align-self:stretch;background:var(--line2);margin:0 4px}
+    html[data-theme] .selected{font-family:var(--mono);font-size:13px}
+    html[data-theme] .selected.on{color:var(--accent-text)!important;background:var(--accent-soft);padding:4px 10px;border-radius:999px;font-weight:600}
+    html[data-theme] .command-hint{font-size:12.5px;color:var(--muted)}html[data-theme] .command-hint.warn{color:var(--amber)!important}
+
+    html[data-theme] .btn{min-height:38px;padding:8px 14px;border-radius:var(--r-sm);font-size:14px;font-weight:600;border:1px solid transparent;box-shadow:none;transform:none;transition:background-color .15s,border-color .15s,filter .15s}
+    html[data-theme] .btn.soft{background:var(--card2);border-color:var(--line2);color:var(--text)}html[data-theme] .btn.soft:not(:disabled):hover{background:var(--hover)}
+    html[data-theme] .btn.primary{background:var(--accent);color:var(--accent-fg)}
+    html[data-theme] .btn.danger{background:#dc2626;color:#fff}html[data-theme] .btn.success{background:#15803d;color:#fff}
+    html[data-theme] .btn.pause-action{background:#d97706;color:#fff;border-color:transparent}
+    html[data-theme] .btn.primary:not(:disabled):hover,html[data-theme] .btn.danger:not(:disabled):hover,html[data-theme] .btn.success:not(:disabled):hover,html[data-theme] .btn.pause-action:not(:disabled):hover{filter:brightness(1.1);transform:none;box-shadow:none}
+    html[data-theme] .btn:disabled{opacity:.42;filter:none}
+
+    html[data-theme] .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:none}
+    html[data-theme] .panel-head{padding:12px 16px;gap:12px;border-bottom:1px solid var(--line)}
+    html[data-theme] .panel-head h3{font-size:15px;font-weight:650;color:var(--text)}
+    html[data-theme] .panel-kicker{font-size:12px;font-weight:400;color:var(--muted)}
+    html[data-theme] .table-head{flex-wrap:wrap}
+    html[data-theme] .count-chip{font-family:var(--mono);font-size:12px;font-weight:500;color:var(--muted);background:var(--graybg);padding:2px 8px;border-radius:999px;margin-left:8px;vertical-align:2px}
+    html[data-theme] .data-tools{display:flex;gap:8px;flex-wrap:wrap}html[data-theme] .data-tools .btn{min-height:34px;padding:6px 12px;font-size:13px}
+
+    html[data-theme] .device-table{font-size:13.5px}
+    html[data-theme] .device-table th{background:var(--card2);color:var(--muted);font-size:12px;font-weight:600;letter-spacing:.02em;border-bottom:1px solid var(--line);padding:10px}
+    html[data-theme] .device-table td{border-bottom:1px solid var(--line)}
+    html[data-theme] .device-table tbody tr{transition:background-color .12s}
+    html[data-theme] .device-table tbody tr:hover{background:var(--hover)}
+    html[data-theme] .device-table tbody tr:has(input:checked){background:var(--accent-soft)}
+    html[data-theme] .device-table td b{font-weight:600}
+    html[data-theme] .code{font-family:var(--mono);font-weight:600;font-size:14px;color:var(--accent-text)}
+    html[data-theme] .money{font-family:var(--mono);font-weight:600;font-variant-numeric:tabular-nums}
+    html[data-theme] .idpel-text{font-family:var(--mono);font-size:12px}
+    html[data-theme] .subtext,html[data-theme] .result-note{color:var(--muted)}
+    html[data-theme] .table-wrap input[type=checkbox]{accent-color:var(--accent);cursor:pointer}
+    html[data-theme] .table-wrap::-webkit-scrollbar{width:8px;height:8px}html[data-theme] .table-wrap::-webkit-scrollbar-thumb{background:var(--line2);border-radius:999px}
+
+    html[data-theme] .pill{padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:600;letter-spacing:.01em}
+    html[data-theme] .pill::before{content:"";flex:0 0 auto;width:6px;height:6px;margin-right:6px;border-radius:50%;background:currentColor}
+    html[data-theme] .pill.green{background:var(--greenbg);color:var(--green)}html[data-theme] .pill.red{background:var(--redbg);color:var(--red)}
+    html[data-theme] .pill.amber{background:var(--amberbg);color:var(--amber)}html[data-theme] .pill.gray{background:var(--graybg);color:var(--gray)}
+    html[data-theme] .pill.blue{background:var(--accent-soft);color:var(--accent-text)}
+
+    html[data-theme] .mini{min-height:30px;padding:4px 10px;border-radius:6px;font-size:12px;font-weight:600;border:1px solid transparent;transition:background-color .15s,border-color .15s,filter .15s}
+    html[data-theme] .mini.status{background:var(--accent-soft);color:var(--accent-text)}
+    html[data-theme] .mini.off{background:var(--redbg);color:var(--red)}html[data-theme] .mini.on{background:var(--greenbg);color:var(--green)}
+    html[data-theme] .mini.wa,html[data-theme] .mini.photo,html[data-theme] .mini.edit{background:transparent;border-color:var(--line2);color:var(--text)}
+    html[data-theme] .mini:not(:disabled):hover{filter:brightness(1.12)}
+    html[data-theme] .mini.wa:not(:disabled):hover,html[data-theme] .mini.photo:not(:disabled):hover,html[data-theme] .mini.edit:not(:disabled):hover{background:var(--hover);filter:none}
+    html[data-theme] .mini:disabled{opacity:.4}
+    html[data-theme] .mini.reconcile{background:var(--amberbg);color:var(--amber);border-color:var(--amber)}
+
+    html[data-theme] .feed-tabs{background:var(--graybg);border-radius:var(--r-sm)}
+    html[data-theme] .feed-tab{color:var(--muted);font-weight:600}html[data-theme] .feed-tab.active{background:var(--card);color:var(--text);box-shadow:0 1px 2px rgba(2,6,23,.15)}
+    html[data-theme] .feed-card{background:var(--card2);border:1px solid var(--line);border-radius:var(--r-sm)}html[data-theme] .feed-card:hover{background:var(--hover);border-color:var(--line2);box-shadow:none}
+    html[data-theme] .feed-code{font-family:var(--mono);color:var(--accent-text)}html[data-theme] .feed-time{font-family:var(--mono)}
+    html[data-theme] .event-icon{background:var(--accent-soft);color:var(--accent-text);border-radius:var(--r-sm)}
+    html[data-theme] .empty{color:var(--muted)}html[data-theme] .empty strong{color:var(--text)}
+    html[data-theme] .release-note{color:var(--muted)}
+
+    html[data-theme] .modal,html[data-theme] .s41-dialog{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:16px}
+    html[data-theme] .modal-head{border-bottom:1px solid var(--line)}html[data-theme] .modal-close{background:var(--graybg);color:var(--text);border-radius:var(--r-sm)}
+    html[data-theme] .field label{color:var(--muted)}
+    html[data-theme] .field input,html[data-theme] .field select,html[data-theme] .field textarea,html[data-theme] .m83area,html[data-theme] .s41-dialog input,html[data-theme] .w85row input{background:var(--input);border:1px solid var(--line2);border-radius:var(--r-sm);color:var(--text)}
+    html[data-theme] .field input:focus,html[data-theme] .field select:focus,html[data-theme] .field textarea:focus,html[data-theme] .w85row input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+    html[data-theme] .m83table th{background:var(--card2)}html[data-theme] .user-list,html[data-theme] .user-row,html[data-theme] .m83stats div,html[data-theme] .m83cust,html[data-theme] .w85box{border-color:var(--line)}
+
+    html[data-theme] #authView .hero{background:linear-gradient(160deg,#0f172a,#0c4a6e)}
+    html[data-theme] #authView .btn.full{background:var(--accent);color:var(--accent-fg)}html[data-theme] #authView .btn.full:not(:disabled):hover{filter:brightness(1.1)}
+
+    @media(min-width:761px){
+      html[data-theme] .action{display:flex;flex-wrap:wrap;gap:6px;min-width:212px;align-items:center}
+      html[data-theme] .act-grp{display:flex;gap:4px;flex-wrap:nowrap}
+    }
+    @media(min-width:1600px){
+      html[data-theme] .action{flex-wrap:nowrap;gap:8px;min-width:0}
+      html[data-theme] .act-grp.aux{padding-left:8px;border-left:1px solid var(--line2)}
+    }
+    @media(max-width:1100px){
+      html[data-theme] .health-grid>.stat{border-left:0;border-top:1px solid var(--line)}html[data-theme] .health-grid>.stat:first-child{border-top:0}
+    }
+    @media(max-width:760px){
+      html[data-theme] .topbar{height:56px;padding:0 12px}
+      html[data-theme] .page-title{align-items:flex-start;gap:6px}
+      html[data-theme] .stat-rp{font-family:var(--font);font-variant-numeric:tabular-nums;font-size:12px}
+      html[data-theme] .empty{padding:18px 12px}
+      html[data-theme] .act-grp{display:contents}
+      html[data-theme] .batch-sep{display:none}
+      html[data-theme] .data-tools{width:100%}html[data-theme] .data-tools .btn{flex:1 1 calc(50% - 8px)}
+      html[data-theme] .table-head .spacer{display:none}
+      html[data-theme] .device-table tbody tr:has(input:checked){background:var(--accent-soft)}
+    }
+    @media(prefers-reduced-motion:reduce){html[data-theme] *{transition:none!important}}
 </style>
 
 </head>
@@ -424,9 +566,9 @@
 
     <section class="toolbar">
 
-      <div class="toolbar-row"><div class="search"><input id="search" oninput="renderDevices()" placeholder="Cari kode alat, IDPEL, nama, alamat..."></div><select id="installFilter" onchange="renderDevices()"><option value="TERPASANG">Terpasang</option><option value="">Semua Status</option><option>STOK</option><option>DILEPAS</option><option>BELUM TERDATA</option></select><select id="payFilter" onchange="renderDevices()"><option value="">Semua Pembayaran</option><option>BELUM LUNAS</option><option>LUNAS</option><option>BELUM ADA DATA</option><option>PERLU CEK</option></select><select id="commFilter" aria-label="Filter komunikasi" onchange="renderDevices()"><option value="">Semua Komunikasi</option><option value="ONLINE">Respons diterima</option><option value="NO_RESPONSE">Tidak ada respons</option><option value="SEND_FAILED">Gagal kirim</option><option value="DEVICE_FAILED">Gagal eksekusi relay</option><option value="NOT_TESTED">Belum diuji</option><option value="UNKNOWN_RESPONSE">Balasan tidak dikenal</option><option value="UNCONFIRMED">Perlu dicek</option><option value="PROCESSING">Sedang diproses</option></select><select id="relayFilter" onchange="renderDevices()"><option value="">Semua Relay</option><option>ON</option><option>OFF</option><option value="UNKNOWN">Belum diketahui</option></select><button class="btn soft" onclick="refreshData(true)">Perbarui</button><button class="btn soft" onclick="copyIdpels()" title="Salin semua IDPEL di dashboard untuk cek lumsum P2APST">Salin semua IDPEL</button><button class="btn soft" onclick="openP2apst()" title="Tempel hasil cek P2APST">Tempel P2APST</button><button id="waBulkBtn" class="btn soft hidden" onclick="openWaBulk()" title="Kirim WA ke pelanggan yang tampil di tabel, bertahap dengan jeda">WA massal</button></div>
+      <div class="toolbar-row"><div class="search"><input id="search" oninput="renderDevices()" placeholder="Cari kode alat, IDPEL, nama, alamat..."></div><select id="installFilter" onchange="renderDevices()"><option value="TERPASANG">Terpasang</option><option value="">Semua Status</option><option>STOK</option><option>DILEPAS</option><option>BELUM TERDATA</option></select><select id="payFilter" onchange="renderDevices()"><option value="">Semua Pembayaran</option><option>BELUM LUNAS</option><option>LUNAS</option><option>BELUM ADA DATA</option><option>PERLU CEK</option></select><select id="commFilter" aria-label="Filter komunikasi" onchange="renderDevices()"><option value="">Semua Komunikasi</option><option value="ONLINE">Respons diterima</option><option value="NO_RESPONSE">Tidak ada respons</option><option value="SEND_FAILED">Gagal kirim</option><option value="DEVICE_FAILED">Gagal eksekusi relay</option><option value="NOT_TESTED">Belum diuji</option><option value="UNKNOWN_RESPONSE">Balasan tidak dikenal</option><option value="UNCONFIRMED">Perlu dicek</option><option value="PROCESSING">Sedang diproses</option></select><select id="relayFilter" onchange="renderDevices()"><option value="">Semua Relay</option><option>ON</option><option>OFF</option><option value="UNKNOWN">Belum diketahui</option></select><button class="btn soft" onclick="refreshData(true)">Perbarui</button></div>
 
-      <div class="batchbar"><button class="btn soft" onclick="selectVisible(true)">Pilih yang tampil</button><button class="btn soft" onclick="clearSelection()">Batal pilih</button><button id="batchStatus" class="btn primary" onclick="queueSelected('PLNSTATUS')">Cek Status</button><button id="batchOff" class="btn danger" onclick="queueSelected('PLNOFF')">Putus</button><button id="batchOn" class="btn success" onclick="queueSelected('PLNON')">Normal</button><div id="selectedInfo" class="selected">0 dipilih</div></div><div id="commandHint" class="command-hint"></div>
+      <div class="batchbar"><button class="btn soft" onclick="selectVisible(true)">Pilih yang tampil</button><button class="btn soft" onclick="clearSelection()">Batal pilih</button><span class="batch-sep" aria-hidden="true"></span><button id="batchStatus" class="btn primary" onclick="queueSelected('PLNSTATUS')">Cek Status</button><button id="batchOff" class="btn danger" onclick="queueSelected('PLNOFF')">Putus</button><button id="batchOn" class="btn success" onclick="queueSelected('PLNON')">Normal</button><div id="selectedInfo" class="selected">0 dipilih</div></div><div id="commandHint" class="command-hint"></div>
 
     </section>
 
@@ -434,8 +576,7 @@
 
     <section class="panel">
 
-      <p style="margin:12px 16px;color:#637782;font-size:12px">Pembayaran berdasarkan unggahan manual P2APST, bukan pengecekan langsung ke database PLN. Perbarui unggahan untuk melihat perubahan pembayaran.</p>
-      <div class="panel-head"><h3>Perangkat & Pelanggan</h3><div class="spacer"></div><span id="deviceCount" class="subtext">0 data</span></div>
+            <div class="panel-head table-head"><div class="panel-title-wrap"><h3>Perangkat &amp; Pelanggan<span id="deviceCount" class="count-chip">0 data</span></h3><span class="panel-kicker">Pembayaran dari unggahan manual P2APST, bukan cek langsung ke database PLN. Tempel P2APST terbaru untuk memperbarui.</span></div><div class="spacer"></div><div class="data-tools"><button class="btn soft" onclick="copyIdpels()" title="Salin semua IDPEL di dashboard untuk cek lumsum P2APST">Salin semua IDPEL</button><button class="btn soft" onclick="openP2apst()" title="Tempel hasil cek P2APST">Tempel P2APST</button><button id="waBulkBtn" class="btn soft hidden" onclick="openWaBulk()" title="Kirim WA ke pelanggan yang tampil di tabel, bertahap dengan jeda">WA massal</button></div></div>
 
       <div class="table-wrap"><table class="device-table"><thead><tr><th></th><th>Perangkat</th><th>Pelanggan</th><th>Pembayaran</th><th>Tagihan periode</th><th>Relay terkonfirmasi</th><th>Komunikasi</th><th>Perintah terakhir</th><th>Aksi</th></tr></thead><tbody id="deviceBody"></tbody></table></div>
 
@@ -469,7 +610,7 @@
 
     </section>
 
-    <footer class="release-note" id="releaseNote">S41 Control Center v0.9.3 · Gateway: menunggu heartbeat</footer>
+    <footer class="release-note" id="releaseNote">S41 Control Center v1.0.0 · Gateway: menunggu heartbeat</footer>
   </main>
 
 </div>
@@ -610,7 +751,7 @@ function applyLocalOverlay(){if(!DATA)return;const now=Date.now(),serverIds=new 
   (DATA.devices||[]).forEach(d=>{if(l.codes.includes(d.code)&&!d.active_request_id){d.active_request_id=l.request_id;d.last_command=l.command;d.last_command_result='QUEUED';d.last_activity=l.created_at;d.result_note='Masuk antrean. Menunggu Android mengambil perintah.'}})})}
 async function doRefresh_(showBusy){if(!TOKEN)return;const epoch=AUTH_EPOCH,token=TOKEN,seq=++REFRESH_SEQ;if(showBusy)$('updatedAt').textContent='Memuat…';try{const result=await call('dashboardGetDataV7',token);if(epoch!==AUTH_EPOCH||token!==TOKEN||seq!==REFRESH_SEQ)return;DATA=result;API_FRESH=true;API_LAST_OK=Date.now();$('apiHealth').textContent='Dashboard → API terhubung';applyLocalOverlay();renderAll();schedulePoll()}catch(e){if(epoch!==AUTH_EPOCH||token!==TOKEN||seq!==REFRESH_SEQ)return;if(e.message.includes('SESSION')){showLogin('Sesi berakhir. Silakan masuk kembali.');return}API_FRESH=false;$('apiHealth').textContent='Dashboard → API terputus / data belum terverifikasi';renderGatewayControls();renderDevices();$('updatedAt').textContent='Data belum diperbarui. '+friendly(e.message)}}
 
-function renderAll(){renderStats();renderGatewayControls();renderDevices();renderFeeds();const g=DATA?.gateway||{};$('releaseNote').textContent='S41 Control Center v0.9.3 · Gateway: '+(g.app_version?('v'+String(g.app_version).replace(/^v/i,'')):'belum terdeteksi')+(g.protocol_ready?' · s41/0.8.0': ' · Legacy/belum tervalidasi');$('updatedAt').textContent='Diperbarui '+(DATA.server_time||'')+(DATA.server_ms!=null?' · server '+(DATA.server_ms/1000).toFixed(1).replace('.',',')+' dtk':'')}
+function renderAll(){renderStats();renderGatewayControls();renderDevices();renderFeeds();const g=DATA?.gateway||{};$('releaseNote').textContent='S41 Control Center v1.0.0 · Gateway: '+(g.app_version?('v'+String(g.app_version).replace(/^v/i,'')):'belum terdeteksi')+(g.protocol_ready?' · s41/0.8.0': ' · Legacy/belum tervalidasi');$('updatedAt').textContent='Diperbarui '+(DATA.server_time||'')+(DATA.server_ms!=null?' · server '+(DATA.server_ms/1000).toFixed(1).replace('.',',')+' dtk':'')}
 
 function ageText(sec){if(sec==null||!isFinite(sec))return 'belum pernah terhubung';sec=Math.max(0,Math.floor(sec));if(sec<60)return sec+' detik lalu';const m=Math.floor(sec/60);if(m<60)return m+' menit lalu';const h=Math.floor(m/60),rm=m%60;if(h<24)return h+' jam'+(rm?' '+rm+' menit':'')+' lalu';const d=Math.floor(h/24),rh=h%24;return d+' hari'+(rh?' '+rh+' jam':'')+' lalu'}
 function gatewayHealthTitle(g){if(g.health==='ONLINE')return 'Terhubung';if(g.health==='HEARTBEAT_DELAYED')return 'Heartbeat terlambat';if(g.health==='OFFLINE')return 'Tidak terhubung';return 'Belum diketahui'}
@@ -650,20 +791,20 @@ async function requestGatewayControl(action){
  finally{if(epoch===AUTH_EPOCH){CONTROL_BUSY=false;renderGatewayControls();renderDevices()}}
 }
 
-function setCommandState(on){['batchOff','batchOn'].forEach(id=>$(id).disabled=!on);$('batchStatus').disabled=!canCommand(false,'PLNSTATUS')||(!canCommand()&&selected.size!==1)}
+function setCommandState(on){const none=!selected.size;['batchOff','batchOn'].forEach(id=>$(id).disabled=!on||none);$('batchStatus').disabled=none||!canCommand(false,'PLNSTATUS')||(!canCommand()&&selected.size!==1)}
 
 function visibleDevices(){const q=$('search').value.toLowerCase().trim(),ins=$('installFilter').value,pay=$('payFilter').value,relay=$('relayFilter').value,comm=$('commFilter').value;return(DATA?.devices||[]).filter(d=>{if(ins&&d.installation_status!==ins)return false;if(pay&&d.payment_status!==pay)return false;if(comm&&d.communication!==comm)return false;if(relay==='UNKNOWN'&&d.relay)return false;if(relay&&relay!=='UNKNOWN'&&d.relay!==relay)return false;return !q||[d.code,d.idpel,d.name,d.address].join(' ').toLowerCase().includes(q)})}
 
 function renderDevices(){const rows=visibleDevices(),body=$('deviceBody');body.innerHTML='';rows.forEach(d=>{const tr=document.createElement('tr'),enabled=canCommand()&&d.actionable&&!d.active_request_id;
  const payCls=d.payment_status==='LUNAS'?'green':d.payment_status==='BELUM LUNAS'?'red':'gray',result=d.last_command_result||'NOT_TESTED';
- tr.innerHTML=`<td><input type="checkbox" aria-label="Pilih ${esc(d.code)}" ${selected.has(d.code)?'checked':''} ${d.actionable&&!d.active_request_id?'':'disabled'} onchange="toggleSel('${esc(d.code)}',this.checked)"></td><td><div class="code">${esc(d.code)}</div><div class="subtext">${esc(d.installation_status)}</div><div class="subtext">SIM ${esc(d.sim_masked||'—')}</div></td><td><b>${esc(d.name||'—')}</b><div class="subtext"><span class="idpel-text">${esc(d.idpel||'—')}</span>${/^\d{10,13}$/.test(String(d.idpel||''))?`<button class="copy-idpel" title="Salin IDPEL" aria-label="Salin IDPEL ${esc(d.idpel)}" onclick="copyIdpel('${esc(d.idpel)}')">⧉</button>`:''} ${d.power?'· '+esc(d.power)+' VA':''}</div></td><td><span class="pill ${payCls}">${esc(d.payment_status)}</span><div class="subtext">${esc(d.payment_blth||'')}</div>${d.payment_data_issue?'<div class="subtext">Data perlu diperiksa</div>':''}</td><td class="money">${money(d.payment_amount)}<div class="subtext">${d.paid_date?'Dibayar '+esc(d.paid_date):''}</div></td><td><span class="pill ${d.relay==='ON'?'green':d.relay==='OFF'?'red':'gray'}">${esc(d.relay||'Belum diketahui')}</span><div class="subtext">${esc(d.last_confirmed_at||'Belum ada konfirmasi')}</div></td><td><span class="pill ${tone(d.communication)}">${esc(label(d.communication))}</span><div class="subtext">${d.signal?((Number(d.signal)<=-990||Number(d.signal)>=0||!isFinite(Number(d.signal)))?'sinyal tidak terbaca':esc(d.signal)+' dBm')+' · catatan terakhir':''}</div></td><td><b>${esc(commandLabel(d.last_command))}</b><div><span class="pill ${tone(result)}">${esc(label(result))}</span></div><div class="subtext">${esc(d.last_activity||'—')}</div><div class="result-note">${esc(d.result_note||'')}</div></td><td><div class="action"><button class="mini status" ${canCommand(false,'PLNSTATUS')&&d.actionable&&!d.active_request_id?'':'disabled'} onclick="singleCommand('${esc(d.code)}','PLNSTATUS')">Cek status</button><button class="mini off" ${enabled?'':'disabled'} onclick="singleCommand('${esc(d.code)}','PLNOFF')">Putus</button><button class="mini on" ${enabled?'':'disabled'} onclick="singleCommand('${esc(d.code)}','PLNON')">Normal</button><button class="mini wa" ${d.idpel?'':'disabled'} onclick="openWa('${esc(d.code)}')" title="WhatsApp pelanggan">WA</button><button class="mini photo" ${d.idpel?'':'disabled'} onclick="openPhotos('${esc(d.code)}')" title="Lihat foto pemasangan">Foto</button>${DATA?.user?.role==='ADMIN'?`<button class="mini edit" onclick="openDeviceEdit('${esc(d.code)}')" title="Ubah data pelanggan">Ubah</button>`:''}</div>${d.active_request_id==='RECONCILE'&&DATA?.user?.role==='ADMIN'?`<button class="mini reconcile" onclick="reconcileS02('${esc(d.code)}')">Rekonsiliasi</button>`:''}${d.active_request_id?'<div class="subtext">'+(d.active_request_id==='RECONCILE'?'Perlu rekonsiliasi sebelum perintah baru':'Perintah masih aktif')+'</div>':''}</td>`;tr.dataset.code=d.code;if(OPEN_CARDS.has(d.code))tr.classList.add('m-open');body.appendChild(tr)});
+ tr.innerHTML=`<td><input type="checkbox" aria-label="Pilih ${esc(d.code)}" ${selected.has(d.code)?'checked':''} ${d.actionable&&!d.active_request_id?'':'disabled'} onchange="toggleSel('${esc(d.code)}',this.checked)"></td><td><div class="code">${esc(d.code)}</div><div class="subtext">${esc(d.installation_status)}</div><div class="subtext">SIM ${esc(d.sim_masked||'—')}</div></td><td><b>${esc(d.name||'—')}</b><div class="subtext"><span class="idpel-text">${esc(d.idpel||'—')}</span>${/^\d{10,13}$/.test(String(d.idpel||''))?`<button class="copy-idpel" title="Salin IDPEL" aria-label="Salin IDPEL ${esc(d.idpel)}" onclick="copyIdpel('${esc(d.idpel)}')">⧉</button>`:''} ${d.power?'· '+esc(d.power)+' VA':''}</div></td><td><span class="pill ${payCls}">${esc(d.payment_status)}</span><div class="subtext">${esc(d.payment_blth||'')}</div>${d.payment_data_issue?'<div class="subtext">Data perlu diperiksa</div>':''}</td><td class="money">${money(d.payment_amount)}<div class="subtext">${d.paid_date?'Dibayar '+esc(d.paid_date):''}</div></td><td><span class="pill ${d.relay==='ON'?'green':d.relay==='OFF'?'red':'gray'}">${esc(d.relay||'Belum diketahui')}</span><div class="subtext">${esc(d.last_confirmed_at||'Belum ada konfirmasi')}</div></td><td><span class="pill ${tone(d.communication)}">${esc(label(d.communication))}</span><div class="subtext">${d.signal?((Number(d.signal)<=-990||Number(d.signal)>=0||!isFinite(Number(d.signal)))?'sinyal tidak terbaca':esc(d.signal)+' dBm')+' · catatan terakhir':''}</div></td><td><b>${esc(commandLabel(d.last_command))}</b><div><span class="pill ${tone(result)}">${esc(label(result))}</span></div><div class="subtext">${esc(d.last_activity||'—')}</div><div class="result-note">${esc(d.result_note||'')}</div></td><td><div class="action"><div class="act-grp cmd"><button class="mini status" ${canCommand(false,'PLNSTATUS')&&d.actionable&&!d.active_request_id?'':'disabled'} onclick="singleCommand('${esc(d.code)}','PLNSTATUS')">Cek status</button><button class="mini off" ${enabled?'':'disabled'} onclick="singleCommand('${esc(d.code)}','PLNOFF')">Putus</button><button class="mini on" ${enabled?'':'disabled'} onclick="singleCommand('${esc(d.code)}','PLNON')">Normal</button></div><div class="act-grp aux"><button class="mini wa" ${d.idpel?'':'disabled'} onclick="openWa('${esc(d.code)}')" title="WhatsApp pelanggan">WA</button><button class="mini photo" ${d.idpel?'':'disabled'} onclick="openPhotos('${esc(d.code)}')" title="Lihat foto pemasangan">Foto</button>${DATA?.user?.role==='ADMIN'?`<button class="mini edit" onclick="openDeviceEdit('${esc(d.code)}')" title="Ubah data pelanggan">Ubah</button>`:''}</div></div>${d.active_request_id==='RECONCILE'&&DATA?.user?.role==='ADMIN'?`<button class="mini reconcile" onclick="reconcileS02('${esc(d.code)}')">Rekonsiliasi</button>`:''}${d.active_request_id?'<div class="subtext">'+(d.active_request_id==='RECONCILE'?'Perlu rekonsiliasi sebelum perintah baru':'Perintah masih aktif')+'</div>':''}</td>`;tr.dataset.code=d.code;if(OPEN_CARDS.has(d.code))tr.classList.add('m-open');body.appendChild(tr)});
  if(!rows.length)body.innerHTML='<tr><td colspan="9" class="empty">Tidak ada perangkat yang sesuai filter.</td></tr>';
  $('deviceCount').textContent=rows.length+' perangkat';updateSelected();}
 
 function toggleSel(c,on){if(on)selected.add(c);else selected.delete(c);updateSelected()}
 function selectVisible(on){visibleDevices().filter(d=>d.actionable&&!d.active_request_id).forEach(d=>on?selected.add(d.code):selected.delete(d.code));renderDevices()}
 function clearSelection(){selected.clear();renderDevices()}
-function updateSelected(){$('selectedInfo').textContent=selected.size+' dipilih';setCommandState(canCommand())}
+function updateSelected(){$('selectedInfo').textContent=selected.size+' dipilih';$('selectedInfo').classList.toggle('on',selected.size>0);setCommandState(canCommand())}
 
 async function singleCommand(code,cmd){await queueCodes(cmd,[code])}async function queueSelected(cmd){const codes=[...selected];if(!codes.length){await showNotice('Pilih minimal satu perangkat terlebih dahulu.','Belum ada perangkat dipilih');return}await queueCodes(cmd,codes)}
 
