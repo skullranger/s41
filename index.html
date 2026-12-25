@@ -472,6 +472,24 @@
       html[data-theme] .device-table tbody tr:has(input:checked){background:var(--accent-soft)}
     }
     @media(prefers-reduced-motion:reduce){html[data-theme] *{transition:none!important}}
+    /* v1.0.1 HP: kartu alat ringkas (aksi & komunikasi muncul saat kartu diketuk), status atas 3 kolom, tombol ke atas. */
+    .to-top{position:fixed;right:16px;bottom:18px;z-index:60;width:46px;height:46px;border-radius:50%;border:1px solid var(--line2);background:var(--card);color:var(--text);font-size:20px;font-weight:700;box-shadow:0 6px 18px rgba(2,6,23,.3);cursor:pointer}
+    @media(max-width:760px){
+      html[data-theme] .health-grid{grid-template-columns:repeat(3,1fr)}
+      html[data-theme] .health-grid>.stat{border-top:0;border-left:1px solid var(--line);padding:10px!important}
+      html[data-theme] .health-grid>.stat:first-child{border-left:0}
+      html[data-theme] .health-grid .meta{display:none}
+      html[data-theme] .health-grid .stat .label{font-size:9.5px;letter-spacing:.03em}
+      html[data-theme] .health-grid .stat .value{font-size:14px!important;margin-top:3px}
+      html[data-theme] .device-table tr:not(.m-open){padding:10px 12px;gap:4px 8px}
+      html[data-theme] .device-table tr:not(.m-open) td:nth-child(7),html[data-theme] .device-table tr:not(.m-open) td:nth-child(9){display:none}
+      html[data-theme] .device-table tr:not(.m-open) td:nth-child(4){grid-column:1/3;grid-row:2}
+      html[data-theme] .device-table tr:not(.m-open) td:nth-child(6){grid-column:3/5;grid-row:2;text-align:left}
+      html[data-theme] .device-table tr:not(.m-open) td:nth-child(5){grid-column:5/-1;grid-row:2;text-align:right;align-self:center;font-size:13px}
+      html[data-theme] .device-table tr:not(.m-open) td:nth-child(6)::before{display:inline;content:'Relay';margin:0 4px 0 0;font-size:11px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--muted)}
+      html[data-theme] .device-table tr:not(.m-open) td:nth-child(3)::after{display:inline;margin:0}
+      html[data-theme] .device-table tr:not(.m-open) td:nth-child(3){align-self:center}
+    }
 </style>
 
 </head>
@@ -610,7 +628,7 @@
 
     </section>
 
-    <footer class="release-note" id="releaseNote">S41 Control Center v1.0.0 · Gateway: menunggu heartbeat</footer>
+    <footer class="release-note" id="releaseNote">S41 Control Center v1.0.1 · Gateway: menunggu heartbeat</footer>
   </main>
 
 </div>
@@ -751,7 +769,7 @@ function applyLocalOverlay(){if(!DATA)return;const now=Date.now(),serverIds=new 
   (DATA.devices||[]).forEach(d=>{if(l.codes.includes(d.code)&&!d.active_request_id){d.active_request_id=l.request_id;d.last_command=l.command;d.last_command_result='QUEUED';d.last_activity=l.created_at;d.result_note='Masuk antrean. Menunggu Android mengambil perintah.'}})})}
 async function doRefresh_(showBusy){if(!TOKEN)return;const epoch=AUTH_EPOCH,token=TOKEN,seq=++REFRESH_SEQ;if(showBusy)$('updatedAt').textContent='Memuat…';try{const result=await call('dashboardGetDataV7',token);if(epoch!==AUTH_EPOCH||token!==TOKEN||seq!==REFRESH_SEQ)return;DATA=result;API_FRESH=true;API_LAST_OK=Date.now();$('apiHealth').textContent='Dashboard → API terhubung';applyLocalOverlay();renderAll();schedulePoll()}catch(e){if(epoch!==AUTH_EPOCH||token!==TOKEN||seq!==REFRESH_SEQ)return;if(e.message.includes('SESSION')){showLogin('Sesi berakhir. Silakan masuk kembali.');return}API_FRESH=false;$('apiHealth').textContent='Dashboard → API terputus / data belum terverifikasi';renderGatewayControls();renderDevices();$('updatedAt').textContent='Data belum diperbarui. '+friendly(e.message)}}
 
-function renderAll(){renderStats();renderGatewayControls();renderDevices();renderFeeds();const g=DATA?.gateway||{};$('releaseNote').textContent='S41 Control Center v1.0.0 · Gateway: '+(g.app_version?('v'+String(g.app_version).replace(/^v/i,'')):'belum terdeteksi')+(g.protocol_ready?' · s41/0.8.0': ' · Legacy/belum tervalidasi');$('updatedAt').textContent='Diperbarui '+(DATA.server_time||'')+(DATA.server_ms!=null?' · server '+(DATA.server_ms/1000).toFixed(1).replace('.',',')+' dtk':'')}
+function renderAll(){renderStats();renderGatewayControls();renderDevices();renderFeeds();const g=DATA?.gateway||{};$('releaseNote').textContent='S41 Control Center v1.0.1 · Gateway: '+(g.app_version?('v'+String(g.app_version).replace(/^v/i,'')):'belum terdeteksi')+(g.protocol_ready?' · s41/0.8.0': ' · Legacy/belum tervalidasi');$('updatedAt').textContent='Diperbarui '+(DATA.server_time||'')+(DATA.server_ms!=null?' · server '+(DATA.server_ms/1000).toFixed(1).replace('.',',')+' dtk':'')}
 
 function ageText(sec){if(sec==null||!isFinite(sec))return 'belum pernah terhubung';sec=Math.max(0,Math.floor(sec));if(sec<60)return sec+' detik lalu';const m=Math.floor(sec/60);if(m<60)return m+' menit lalu';const h=Math.floor(m/60),rm=m%60;if(h<24)return h+' jam'+(rm?' '+rm+' menit':'')+' lalu';const d=Math.floor(h/24),rh=h%24;return d+' hari'+(rh?' '+rh+' jam':'')+' lalu'}
 function gatewayHealthTitle(g){if(g.health==='ONLINE')return 'Terhubung';if(g.health==='HEARTBEAT_DELAYED')return 'Heartbeat terlambat';if(g.health==='OFFLINE')return 'Tidak terhubung';return 'Belum diketahui'}
@@ -1172,6 +1190,8 @@ init();
 </script>
 
 <div id="s41Toast" class="s41-toast hidden" role="status" aria-live="polite"></div>
+<button id="toTop" type="button" class="to-top hidden" aria-label="Kembali ke atas" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+<script>window.addEventListener("scroll",function(){var b=document.getElementById("toTop");if(b)b.classList.toggle("hidden",window.scrollY<900)},{passive:true});</script>
 </body>
 
 </html>
