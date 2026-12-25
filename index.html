@@ -490,6 +490,11 @@
       html[data-theme] .device-table tr:not(.m-open) td:nth-child(3)::after{display:inline;margin:0}
       html[data-theme] .device-table tr:not(.m-open) td:nth-child(3){align-self:center}
     }
+    /* v1.0.2 HP: IDPEL tampil di bawah nama pada kartu ringkas, lalu tulisan Detail. */
+    @media(max-width:760px){
+      html[data-theme] .device-table tr:not(.m-open) td:nth-child(3) .subtext:first-of-type{display:block;margin-top:1px;font-size:12px}
+      html[data-theme] .device-table tr:not(.m-open) td:nth-child(3)::after{display:block;margin-top:1px}
+    }
 </style>
 
 </head>
@@ -628,7 +633,7 @@
 
     </section>
 
-    <footer class="release-note" id="releaseNote">S41 Control Center v1.0.1 · Gateway: menunggu heartbeat</footer>
+    <footer class="release-note" id="releaseNote">S41 Control Center v1.0.2 · Gateway: menunggu heartbeat</footer>
   </main>
 
 </div>
@@ -769,7 +774,7 @@ function applyLocalOverlay(){if(!DATA)return;const now=Date.now(),serverIds=new 
   (DATA.devices||[]).forEach(d=>{if(l.codes.includes(d.code)&&!d.active_request_id){d.active_request_id=l.request_id;d.last_command=l.command;d.last_command_result='QUEUED';d.last_activity=l.created_at;d.result_note='Masuk antrean. Menunggu Android mengambil perintah.'}})})}
 async function doRefresh_(showBusy){if(!TOKEN)return;const epoch=AUTH_EPOCH,token=TOKEN,seq=++REFRESH_SEQ;if(showBusy)$('updatedAt').textContent='Memuat…';try{const result=await call('dashboardGetDataV7',token);if(epoch!==AUTH_EPOCH||token!==TOKEN||seq!==REFRESH_SEQ)return;DATA=result;API_FRESH=true;API_LAST_OK=Date.now();$('apiHealth').textContent='Dashboard → API terhubung';applyLocalOverlay();renderAll();schedulePoll()}catch(e){if(epoch!==AUTH_EPOCH||token!==TOKEN||seq!==REFRESH_SEQ)return;if(e.message.includes('SESSION')){showLogin('Sesi berakhir. Silakan masuk kembali.');return}API_FRESH=false;$('apiHealth').textContent='Dashboard → API terputus / data belum terverifikasi';renderGatewayControls();renderDevices();$('updatedAt').textContent='Data belum diperbarui. '+friendly(e.message)}}
 
-function renderAll(){renderStats();renderGatewayControls();renderDevices();renderFeeds();const g=DATA?.gateway||{};$('releaseNote').textContent='S41 Control Center v1.0.1 · Gateway: '+(g.app_version?('v'+String(g.app_version).replace(/^v/i,'')):'belum terdeteksi')+(g.protocol_ready?' · s41/0.8.0': ' · Legacy/belum tervalidasi');$('updatedAt').textContent='Diperbarui '+(DATA.server_time||'')+(DATA.server_ms!=null?' · server '+(DATA.server_ms/1000).toFixed(1).replace('.',',')+' dtk':'')}
+function renderAll(){renderStats();renderGatewayControls();renderDevices();renderFeeds();const g=DATA?.gateway||{};$('releaseNote').textContent='S41 Control Center v1.0.2 · Gateway: '+(g.app_version?('v'+String(g.app_version).replace(/^v/i,'')):'belum terdeteksi')+(g.protocol_ready?' · s41/0.8.0': ' · Legacy/belum tervalidasi');$('updatedAt').textContent='Diperbarui '+(DATA.server_time||'')+(DATA.server_ms!=null?' · server '+(DATA.server_ms/1000).toFixed(1).replace('.',',')+' dtk':'')}
 
 function ageText(sec){if(sec==null||!isFinite(sec))return 'belum pernah terhubung';sec=Math.max(0,Math.floor(sec));if(sec<60)return sec+' detik lalu';const m=Math.floor(sec/60);if(m<60)return m+' menit lalu';const h=Math.floor(m/60),rm=m%60;if(h<24)return h+' jam'+(rm?' '+rm+' menit':'')+' lalu';const d=Math.floor(h/24),rh=h%24;return d+' hari'+(rh?' '+rh+' jam':'')+' lalu'}
 function gatewayHealthTitle(g){if(g.health==='ONLINE')return 'Terhubung';if(g.health==='HEARTBEAT_DELAYED')return 'Heartbeat terlambat';if(g.health==='OFFLINE')return 'Tidak terhubung';return 'Belum diketahui'}
